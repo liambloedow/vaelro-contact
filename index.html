@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Liam Bloedow — Vaelro</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#100800" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Vaelro" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="icon" href="icon-192.png" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #100800;
+      --card: rgba(28,14,3,0.92);
+      --border: rgba(255,255,255,0.07);
+      --orange: #e87820;
+      --orange2: #f59d4a;
+      --white: #fff8f0;
+      --muted: rgba(255,248,240,0.45);
+    }
+    html, body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--white);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 20%, rgba(232,120,32,0.22) 0%, rgba(232,120,32,0.06) 45%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 80% 90%, rgba(200,80,10,0.08) 0%, transparent 65%);
+      pointer-events: none; z-index: 0;
+    }
+    .card {
+      position: relative; z-index: 1;
+      background: var(--card);
+      border: 1px solid rgba(232,120,32,0.15);
+      border-radius: 24px;
+      padding: 36px 28px 32px;
+      width: min(360px, calc(100vw - 32px));
+      text-align: center;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(232,120,32,0.08), inset 0 1px 0 rgba(255,255,255,0.04);
+      backdrop-filter: blur(12px);
+    }
+    .vaelro-logo {
+      display: inline-block;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 6px 20px rgba(232,120,32,0.5));
+    }
+    .brand-name {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .name { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; color: var(--white); }
+    .title-line {
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--orange2); margin-bottom: 24px;
+    }
+    .qr-wrap {
+      background: #fff; border-radius: 16px; padding: 14px;
+      display: inline-block; margin-bottom: 24px;
+      box-shadow: 0 4px 28px rgba(0,0,0,0.4), 0 0 0 1px rgba(232,120,32,0.12);
+    }
+    .qr-wrap img { display: block; width: 220px; height: 220px; border-radius: 4px; }
+    .divider { height: 1px; background: rgba(232,120,32,0.15); margin-bottom: 18px; }
+    .contact-list { list-style: none; display: flex; flex-direction: column; gap: 11px; text-align: left; margin-bottom: 22px; }
+    .contact-list li { display: flex; align-items: center; gap: 12px; }
+    .contact-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: rgba(232,120,32,0.12); border: 1px solid rgba(232,120,32,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; flex-shrink: 0;
+    }
+    .contact-text { font-size: 0.87rem; color: rgba(255,248,240,0.82); line-height: 1.3; }
+    .contact-text a { color: inherit; text-decoration: none; }
+    .save-btn {
+      display: block; width: 100%;
+      background: linear-gradient(135deg, var(--orange), var(--orange2));
+      color: #fff; border: none; padding: 14px;
+      border-radius: 50px; font-size: 0.92rem; font-weight: 600; letter-spacing: 0.01em;
+      cursor: pointer; text-decoration: none;
+      box-shadow: 0 6px 24px rgba(232,120,32,0.4);
+      -webkit-tap-highlight-color: transparent;
+      transition: opacity 0.15s, transform 0.15s;
+    }
+    .save-btn:active { opacity: 0.82; transform: scale(0.98); }
+    .hint { margin-top: 11px; font-size: 0.7rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+<div class="card">
+
+  <div class="vaelro-logo">
+    <svg width="52" height="44" viewBox="0 0 52 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="vg" x1="4" y1="0" x2="26" y2="44" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#f5a050"/>
+          <stop offset="100%" stop-color="#c85a10"/>
+        </linearGradient>
+      </defs>
+      <path d="M2 2 L26 42 L50 2" stroke="url(#vg)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M13 2 L26 26 L39 2" stroke="url(#vg)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.55"/>
+    </svg>
+  </div>
+
+  <div class="brand-name">Vaelro</div>
+  <div class="name">Liam Bloedow</div>
+  <div class="title-line">Co-Founder</div>
+
+  <div class="qr-wrap">
+    <img src="qr.png" alt="Contact QR Code" />
+  </div>
+
+  <div class="divider"></div>
+
+  <ul class="contact-list">
+    <li><div class="contact-icon">📞</div><div class="contact-text"><a href="tel:+17152702626">715-270-2626</a></div></li>
+    <li><div class="contact-icon">✉️</div><div class="contact-text"><a href="mailto:liam@vaelro.co">liam@vaelro.co</a></div></li>
+    <li><div class="contact-icon">🌐</div><div class="contact-text"><a href="https://vaelro.co" target="_blank">vaelro.co</a></div></li>
+  </ul>
+
+  <a class="save-btn" href="#" onclick="saveContact(event)">+ Save Contact</a>
+  <p class="hint">Scan QR code &middot; or tap button to save to contacts</p>
+</div>
+
+<script>
+  function saveContact(e) {
+    e.preventDefault();
+    var vcard = atob('QkVHSU46VkNBUkQKVkVSU0lPTjozLjAKRk46TGlhbSBCbG9lZG93Ck46QmxvZWRvdztMaWFtOzs7Ck9SRzpWYWVscm8KVElUTEU6Q28tRm91bmRlcgpURUw7VFlQRT1DRUxMOisxNzE1MjcwMjYyNgpFTUFJTDtUWVBFPVdPUks6bGlhbUB2YWVscm8uY28KVVJMOmh0dHBzOi8vdmFlbHJvLmNvCkVORDpWQ0FSRA==');
+    var blob = new Blob([vcard], {type: 'text/vcard'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = 'Liam-Bloedow-Vaelro.vcf';
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a); URL.revokeObjectURL(url);
+  }
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  }
+</script>
+</body>
+</html>
